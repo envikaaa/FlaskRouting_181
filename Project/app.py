@@ -7,3 +7,12 @@ app = Flask(__name__)
 def index():
     return render_template('login.html')
 
+@app.route('/success/<name>')
+def success(name):
+    return 'Welcome %s' % name
+
+@app.route('/login', methods=['POST'])
+def login():
+    user = request.form['nm']
+    return redirect(url_for('success', name=user))
+
